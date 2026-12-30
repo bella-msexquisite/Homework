@@ -13,10 +13,10 @@ const label = s => DAYS[dow(s)] + ', ' + short(s);
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 
-export function days() {
+export function days(hol = []) {
   const today = iso(new Date());
   let next = addDays(today, 1);
-  while (dow(next) === 0 || dow(next) === 6) next = addDays(next, 1);
+  while (dow(next) === 0 || dow(next) === 6 || hol.includes(next)) next = addDays(next, 1);
   return {today, next, tomorrow: addDays(today, 1)};
 }
 // Dữ liệu luôn tải bản mới nhất, không dùng bản lưu tạm của trình duyệt.
@@ -32,7 +32,7 @@ const countdown = (today, d) => { const n = diffDays(today, d); return n < 0 ? '
 
 // Tóm tắt cho trang chọn bạn
 export function summary(D) {
-  const {today, next} = days(), {t} = ticksOf(D.kid);
+  const {today, next} = days(D.holidays), {t} = ticksOf(D.kid);
   const done = it => it.id in t ? t[it.id] === true : it.done === true;
   const mine = D.tasks.filter(x => x.due <= next && (x.due >= today || !done(x)));
   const exam = D.exams.filter(x => (x.end || x.date) >= today).sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time))[0];
@@ -42,7 +42,7 @@ export function summary(D) {
 export {label};
 
 export function start(D) {
-  const {today, next, tomorrow} = days();
+  const {today, next, tomorrow} = days(D.holidays);
   const {t: ticks, save} = ticksOf(D.kid);
   const isDone = it => it.id in ticks ? ticks[it.id] === true : it.done === true;
   const tasks = [...D.tasks].sort((a, b) => a.due.localeCompare(b.due));

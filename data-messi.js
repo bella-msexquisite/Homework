@@ -2,7 +2,8 @@
 // Giữ nguyên id của việc cũ để dấu "đã xong" trên máy mọi người không bị mất.
 export default {
   kid: 'messi', name: 'Messi', klass: 'Lớp 6/4', tkbName: 'Thời khóa biểu số 5',
-  updated: '2026-12-30 21:58',
+  updated: '2026-12-30 22:05',
+  holidays: ['2027-01-01'],
   tasks: [
     {id:'t-20261229-camket-bongda', subject:'Bóng đá', due:'2026-12-29', text:'Nộp giấy cam kết thi đấu bóng đá cho cô (nếu chưa nộp)', detail:'Phụ huynh điền và kí theo mẫu Cam kết cô gửi trong nhóm lớp.'},
     {id:'t-20261231-camket-matuy', subject:'Khác', due:'2026-12-31', text:'Nộp giấy Cam kết không tàng trữ, sử dụng ma tuý cho lớp trưởng', detail:'Phụ huynh điền đầy đủ thông tin và kí tên. Hạn chót thứ Năm 31/12.'},
