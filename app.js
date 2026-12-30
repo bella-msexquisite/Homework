@@ -28,14 +28,14 @@ function ticksOf(kid) {
   try { t = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch { t = {}; }
   return {t, save: () => { try { localStorage.setItem(KEY, JSON.stringify(t)); } catch {} }};
 }
-const countdown = (today, d) => { const n = diffDays(today, d); return n === 0 ? 'Hôm nay' : n === 1 ? 'Ngày mai' : 'Còn ' + n + ' ngày'; };
+const countdown = (today, d) => { const n = diffDays(today, d); return n < 0 ? 'Đang diễn ra' : n === 0 ? 'Hôm nay' : n === 1 ? 'Ngày mai' : 'Còn ' + n + ' ngày'; };
 
 // Tóm tắt cho trang chọn bạn
 export function summary(D) {
   const {today, next} = days(), {t} = ticksOf(D.kid);
   const done = it => it.id in t ? t[it.id] === true : it.done === true;
   const mine = D.tasks.filter(x => x.due <= next && (x.due >= today || !done(x)));
-  const exam = D.exams.filter(x => x.date >= today).sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time))[0];
+  const exam = D.exams.filter(x => (x.end || x.date) >= today).sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time))[0];
   return {total: mine.length, left: mine.filter(x => !done(x)).length, next,
     exam: exam ? countdown(today, exam.date).toLowerCase() + ' thi ' + exam.subject + (exam.time ? ' lúc ' + exam.time : '') : ''};
 }
@@ -50,8 +50,8 @@ export function start(D) {
   const now = tasks.filter(x => x.due >= today && x.due <= next);
   const later = tasks.filter(x => x.due > next);
   const tonight = [...late, ...now];
-  const exams = D.exams.filter(x => x.date >= today).sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
-  const examsNext = exams.filter(x => x.date === next);
+  const exams = D.exams.filter(x => (x.end || x.date) >= today).sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+  const examsNext = exams.filter(x => x.date === next || (x.end && x.date <= next && x.end >= next));
   const tkbRow = D.tkb.find(r => r[0] === dow(next));
   const subjects = tkbRow ? [...new Set((tkbRow[1] + ', ' + tkbRow[2]).split(',').map(s => s.replace(/\(\d+\)/, '').trim()).filter(Boolean))] : [];
   const refreshers = [];
@@ -97,7 +97,7 @@ export function start(D) {
   sN.append(el('div', 'lead', 'Để sẵn sàng cho ' + label(next)));
   if (examsNext.length) {
     const ex = el('div', 'alert');
-    ex.append(el('strong', null, cap(label(next)) + ' có ' + examsNext.length + ' bài thi, kiểm tra'));
+    ex.append(el('strong', null, cap(label(next)) + ' có ' + examsNext.length + ' lịch thi, sự kiện'));
     examsNext.forEach(x => ex.append(el('div', null, (x.time ? x.time + ' · ' : '') + x.subject + (x.note ? ' (' + x.note + ')' : ''))));
     sN.append(ex);
   }
@@ -145,11 +145,11 @@ export function start(D) {
   }
 
   // 3. Lịch thi
-  const sE = section('Lịch thi, kiểm tra');
+  const sE = section('Lịch thi, kiểm tra, sự kiện');
   if (!exams.length) sE.append(el('div', 'empty', 'Chưa có lịch thi sắp tới.'));
   exams.forEach(x => {
     const d = el('div', 'exam' + (x.date <= next ? ' soon' : ''));
-    const w = el('div', 'whenbox'); w.append(el('span', 'when', label(x.date) + (x.time ? ' · ' + x.time : '')), el('span', 'tag', countdown(today, x.date)));
+    const w = el('div', 'whenbox'); w.append(el('span', 'when', (x.end ? short(x.date) + ' đến ' + short(x.end) : label(x.date)) + (x.time ? ' · ' + x.time : '')), el('span', 'tag', countdown(today, x.date)));
     const b = el('div'); b.append(el('div', 'subj', x.subject));
     if (x.content) b.append(el('div', 'note', 'Nội dung: ' + x.content));
     if (x.note) b.append(el('div', 'note', x.note));

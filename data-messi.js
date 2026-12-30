@@ -2,22 +2,21 @@
 // Giữ nguyên id của việc cũ để dấu "đã xong" trên máy mọi người không bị mất.
 export default {
   kid: 'messi', name: 'Messi', klass: 'Lớp 6/4', tkbName: 'Thời khóa biểu số 5',
-  updated: '2026-12-23 16:40',
+  updated: '2026-12-30 21:58',
   tasks: [
-    {id:'t-20261224-lsdl', subject:'LSĐL', due:'2026-12-24', text:'Ôn Lịch sử và Địa lí (thi 13:30 thứ Năm 24/12)', detail:[
-      '1. Trắc nghiệm: ôn trong Gợi ý ôn tập / Đề cương',
-      '2. Đúng - Sai (ôn SGK): Lịch sử bài Hy Lạp và La Mã cổ đại; Địa lí bài Quá trình nội sinh và ngoại sinh',
-      '3. Điền khuyết Địa lí: Bài 12 SGK Núi lửa và động đất, ôn thật kỹ',
-      '4. Tự luận: ôn kỹ trong Gợi ý ôn tập / Đề cương, xem kỹ 2 mục lưu ý ở phần Tự luận']},
-    {id:'t-20261224-khtn', subject:'KHTN', due:'2026-12-24', text:'Ôn KHTN theo đề cương (thi 15:00 thứ Năm 24/12)'},
-    {id:'t-20261224-dungcu-khtn', subject:'KHTN', due:'2026-12-24', text:'Soạn dụng cụ thi KHTN: 2 bút bi mực xanh, 2 bút chì 2B gọt sẵn, gôm mềm, thước kẻ, máy tính cầm tay', detail:'Bút chì 2B chỉ để tô đáp án trắc nghiệm, tô đậm và kín ô, đổi đáp án thì tẩy thật sạch. Bút bi xanh để ghi thông tin và làm tự luận, không dùng để tô trắc nghiệm.'},
-    {id:'t-20261224-chuanbi', subject:'Khác', due:'2026-12-24', text:'Soạn đồng phục và 3 bút xanh, có mặt ở trường lúc 13:00'}
+    {id:'t-20261229-camket-bongda', subject:'Bóng đá', due:'2026-12-29', text:'Nộp giấy cam kết thi đấu bóng đá cho cô (nếu chưa nộp)', detail:'Phụ huynh điền và kí theo mẫu Cam kết cô gửi trong nhóm lớp.'},
+    {id:'t-20261231-camket-matuy', subject:'Khác', due:'2026-12-31', text:'Nộp giấy Cam kết không tàng trữ, sử dụng ma tuý cho lớp trưởng', detail:'Phụ huynh điền đầy đủ thông tin và kí tên. Hạn chót thứ Năm 31/12.'},
+    {id:'t-20270104-ioe-thongtin', subject:'IOE', due:'2027-01-04', text:'IOE: kiểm tra họ tên, trường, lớp trên tài khoản', detail:'Nếu sai thì gửi yêu cầu sửa. Hạn 23h59 ngày 04/01. IOE là tự nguyện.'},
+    {id:'t-20270104-ioe-vong20', subject:'IOE', due:'2027-01-04', text:'IOE: làm xong vòng tự luyện 20', detail:'Hạn 23h59 ngày 04/01. Chưa xong thì chưa được đăng kí dự thi.'},
+    {id:'t-20270104-ioe-xacthuc', subject:'IOE', due:'2027-01-04', text:'IOE: xác thực tài khoản', detail:'Hạn 23h59 ngày 04/01. Chưa xong thì chưa được đăng kí dự thi.'}
   ],
   exams: [
-    {id:'e-20261224-lsdl', date:'2026-12-24', time:'13:30', subject:'Lịch sử và Địa lí (cuối kì)', content:'Trắc nghiệm và tự luận theo Gợi ý ôn tập / Đề cương; Đúng - Sai về Hy Lạp và La Mã cổ đại, Quá trình nội sinh và ngoại sinh; Điền khuyết Địa lí bài 12 Núi lửa và động đất', note:'Có mặt 13:00, mặc đồng phục, mang 3 bút xanh'},
-    {id:'e-20261224-khtn', date:'2026-12-24', time:'15:00', subject:'KHTN (cuối kì)', note:'Mang 2 bút bi mực xanh, 2 bút chì 2B gọt sẵn, gôm mềm, thước kẻ, máy tính cầm tay. Bút chì chỉ tô trắc nghiệm, bút bi ghi thông tin và làm tự luận.'}
+    {id:'e-20270107-ioe', date:'2027-01-07', end:'2027-01-09', time:'', subject:'IOE vòng xã/phường (thi chính thức)', content:'200 câu, làm tối đa 30 phút', note:'Khối 6 mở đề ca sáng 8h30 (thứ Sáu 08/01, thứ Bảy 09/01) hoặc ca chiều 14h30 (thứ Năm 07/01, thứ Sáu 08/01). Cô sẽ báo ca và địa điểm. Không bấm F5 hoặc Back, không mở trang khác, không đăng nhập nhiều máy.'},
+    {id:'e-20270110-bongda', date:'2027-01-10', time:'08:00', subject:'Bóng đá: 6/4 gặp 6/5 (Sân 1)', note:'8h00 đến 9h00, sáng Chủ nhật. Sân bóng đá Lam Sơn, 320/1 Trần Bình Trọng, phường Chợ Quán. Có 2 sân đá cùng lúc nên chú ý đúng giờ.'}
   ],
   notes: [
+    {id:'n-20261230-bongda', until:'2027-01-10', text:'Bóng đá Chủ nhật 10/01: Messi trong đội chính thức, sắp xếp đưa đón để con tập và thi đấu đủ. Cô cần phụ huynh hỗ trợ thuê sân tập, ai sẵn lòng thì thả like hoặc nhắn riêng cô hoặc Ban Đại diện lớp.'},
+    {id:'n-20261230-ioe', until:'2027-01-09', text:'IOE: các con tự tham gia, tự luyện, đủ điều kiện thì thi tiếp. Tổng đài hỗ trợ IOE 1900.636.876 (08h30 đến 21h00 hằng ngày).'},
     {id:'n-20261223-hocphi', text:'Cô nhắc: một số phụ huynh chưa hoàn tất học phí. Kiểm tra và thanh toán; tra phiếu báo qua link Yoyo cô gửi trong nhóm Zalo lớp hoặc theo mã học sinh trên phiếu báo.'}
   ],
   tkbNote: 'Áp dụng từ 16/11/2026, bán trú',
