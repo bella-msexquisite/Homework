@@ -161,7 +161,7 @@ export function start(D) {
   const notes = (D.notes || []).filter(n => !n.until || n.until >= today);
   if (notes.length) {
     const sP = section('Phụ huynh lưu ý');
-    const ul = el('ul', 'plain'); notes.forEach(n => ul.append(el('li', null, n.text + (n.until ? ' (hạn ' + short(n.until) + ')' : '')))); sP.append(ul);
+    const ul = el('ul', 'plain'); notes.forEach(n => ul.append(el('li', null, n.text + (n.due ? ' (hạn ' + short(n.due) + ')' : '')))); sP.append(ul);
     main.append(sP);
   }
 

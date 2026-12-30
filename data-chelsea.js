@@ -19,7 +19,7 @@ export default {
   ],
   exams: [],
   notes: [
-    {id:'n-20261230-boi', until:'2027-01-05', text:'Khảo sát Chương trình Phổ cập bơi HK2 của lớp 3: phụ huynh điền qua link cô gửi trong nhóm Zalo lớp (nhập họ tên học sinh, chọn khối, chọn lớp, chọn nội dung rồi gửi).'},
+    {id:'n-20261230-boi', until:'2027-01-05', due:'2027-01-05', text:'Khảo sát Chương trình Phổ cập bơi HK2 của lớp 3: phụ huynh điền qua link cô gửi trong nhóm Zalo lớp (nhập họ tên học sinh, chọn khối, chọn lớp, chọn nội dung rồi gửi).'},
     {id:'n-20261230-ngoaikhoa', text:'Đăng kí cho bé tham gia ngoại khóa. Phụ huynh tham gia chung thì phí 530.000 đ một người.'},
     {id:'n-20261228-nghitet', until:'2027-01-04', text:'Nghỉ Tết Dương lịch từ thứ Sáu 01/01 đến Chủ nhật 03/01, thứ Hai 04/01 đi học lại.'}
   ],
